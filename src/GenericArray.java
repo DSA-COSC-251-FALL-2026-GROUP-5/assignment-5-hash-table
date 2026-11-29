@@ -19,6 +19,8 @@ abstract class GenericArray<T extends Comparable<T>> {
   abstract int find(T x);
 
   boolean delete(T x) {
+    // WARNING: don't use this because we have insertAt now
+    
     // 4. deletion does differ across ordered and unordered array, however, because
     // a deletion can be implemented using a .find() and a .leftShift() method, we
     // can write its different implementation in a subclass and simply use the

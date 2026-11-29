@@ -19,7 +19,13 @@ class Debug{
     linearProbing.insert("world", 3);
     linearProbing.insert("lol", 4);
     //linearProbing.insert("ok", 5);
+    
     System.out.println(linearProbing.toString());
-    System.out.println(linearProbing.table.occupiedAmount);
+    System.out.printf("occupiedAmount: %s\r\n", linearProbing.table.occupiedAmount);
+
+    System.out.println(linearProbing.search("hello"));
+    System.out.println(linearProbing.search("world"));
+    System.out.println(linearProbing.search("foo"));
+    System.out.println(linearProbing.search("cool"));
   }
 }
