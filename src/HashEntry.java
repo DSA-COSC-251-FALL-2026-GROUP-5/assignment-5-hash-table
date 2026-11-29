@@ -11,6 +11,11 @@ public class HashEntry<T> implements Comparable<HashEntry<T>>{
     this.value = value;
   }
 
+
+  public boolean isKeyEquals(String key){
+    return key.equals(this.key);
+  }
+
   @Override
   public int compareTo(HashEntry<T> hashEntry) {
     // compare using keys
