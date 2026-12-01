@@ -91,13 +91,14 @@ class Debug {
     System.out.println(seperateChaining.search("foo"));
     seperateChaining.delete("hello");
     seperateChaining.delete("lol");
+    seperateChaining.search("bar");
     System.out.println(seperateChaining);
   }
 
   public static void main(String[] args) {
     // scenario1();
     // scenario2();
-    //scenario4();
-    scenario5();
+    scenario4();
+    //scenario5();
   }
 }

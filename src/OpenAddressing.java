@@ -3,7 +3,7 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
   // rehashing
   private static final double MAX_TOMBSTONE_FACTOR = 0.2;
   private int deletedAmount = 0;
-  private static final int defaultSize = 13;
+  protected static final int defaultSize = 13;
   // probing limit is the max that the probeNumber should go to
   // we just set it to the capacity of the hash table because of pigeonhole
   // principle stuff
@@ -21,8 +21,9 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
     this.table = new UnorderedArray<>(defaultSize);
   }
 
+
   // this is the probe function
-  abstract public Integer probe(String key, int probeNumber);
+  abstract public Integer probe(UnorderedArray<HashEntry<T>> table, String key, int probeNumber);
 
   void insertToTable(UnorderedArray<HashEntry<T>> table, HashEntry<T> hashEntry) {
     int mappedIndex = (int) (Util.hash(hashEntry.key, Util.pDefault, Util.mDefault) % table.size());
@@ -44,7 +45,7 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
         deletedIndex = endIndex;
       }
       probeNumber++;
-      endIndex = (mappedIndex + probe(hashEntry.key, probeNumber)) % table.size();
+      endIndex = (mappedIndex + probe(table, hashEntry.key, probeNumber)) % table.size();
     }
 
     // if we found a key that's equals, override it
@@ -118,7 +119,7 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
     while (table.get(retrieveIndex) != null && !table.get(retrieveIndex).isKeyEquals(key)
         && probeNumber < probingLimit) {
       probeNumber++;
-      retrieveIndex = (mappedIndex + probe(key, probeNumber)) % this.table.size();
+      retrieveIndex = (mappedIndex + probe(this.table, key, probeNumber)) % this.table.size();
     }
 
     if (table.get(retrieveIndex) == null || probeNumber >= probingLimit) {
@@ -148,6 +149,7 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
   }
 
   public String toString() {
+    // this takes O(n) time because we have to traverse through the entire hash table
     return table.toString();
   }
 

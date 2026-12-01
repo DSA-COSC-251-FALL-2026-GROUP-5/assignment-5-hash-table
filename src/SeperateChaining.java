@@ -6,18 +6,30 @@ class SeperateChaining<T extends Comparable<T>> implements HashTable<T>{
   
   final int defaultTableSize = 10;
   final int defaultKeyChainSize = 1;
-  UnorderedArray<UnorderedArray<HashEntry<T>>> table = new UnorderedArray<>(defaultTableSize);
+  UnorderedArray<UnorderedArray<HashEntry<T>>> table;
 
   /*
   SeperateChaining{
   }
   */
 
+  SeperateChaining(){
+    this.table = new UnorderedArray<>(defaultTableSize);
+  }
+
+  SeperateChaining(int size){
+    this.table = new UnorderedArray<>(size);
+  }
+
   final double MAX_LOAD_FACTOR = 0.7;
   int amountOfItems = 0;
 
   public Integer findKeyIndex(String key, UnorderedArray<HashEntry<T>> keyChain){
     // given a key, and a key chain, we want to return the index in which the the key belongs in the keychain?
+    if (keyChain == null){
+      return null;
+    }
+
     for(int i = 0; i < keyChain.occupiedAmount; i++){
       if (keyChain.get(i).isKeyEquals(key)){
         return i;
@@ -59,6 +71,7 @@ class SeperateChaining<T extends Comparable<T>> implements HashTable<T>{
   }
 
   public void delete(String key){
+    // this also takes O(1)
     int mappedIndex = (int) (Util.hash(key, Util.pDefault, Util.mDefault) % table.size());
     UnorderedArray<HashEntry<T>> keyChain = table.get(mappedIndex);
     Integer keyIndex = findKeyIndex(key, keyChain);
@@ -69,6 +82,7 @@ class SeperateChaining<T extends Comparable<T>> implements HashTable<T>{
   }
 
   public String toString(){
+    // this takes O(n) time because we have to traverse through the entire hash table
     return table.toString();
   }
 }
