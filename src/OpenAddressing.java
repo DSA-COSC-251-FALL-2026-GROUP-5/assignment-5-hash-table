@@ -1,7 +1,4 @@
 abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
-  // we use a max load factor of 0.49 because, quadratic probing doesn't guarantee
-  // <D-`>
-  private static final double MAX_LOAD_FACTOR = 0.49;
   // if the amount of deleted items are 20% of the capacity, then remove it by
   // rehashing
   private static final double MAX_TOMBSTONE_FACTOR = 0.3;
@@ -13,7 +10,11 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
   // (just need to traverse through the capacity to reach all reachable states)
   private static int probingLimit = defaultSize;
 
-  UnorderedArray<HashEntry<T>> table;
+  protected UnorderedArray<HashEntry<T>> table;
+
+  protected double getMaxLoadFactor() {
+    return 0.7;
+  }
 
   OpenAddressing() {
     // NOTE: make the default size 13
@@ -86,7 +87,7 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
   public void insert(String key, T value) {
     // insertion for open addressing takes O(1) time amortized
     //
-    if (table.occupiedAmount >= table.size() * MAX_LOAD_FACTOR) {
+    if (table.occupiedAmount - deletedAmount >= table.size() * getMaxLoadFactor()) {
       // if it's greater than some load factor, increase the size
       int resizeSize = table.nextResizeAmount(table.size());
       probingLimit = resizeSize;
@@ -108,7 +109,7 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
 
   public HashEntry<T> findEntry(String key) {
     // this takes O(1) time as long as the load factor is reasonable (we make sure
-    // the load factor doesn't exceed MAX_LOAD_FACTOR)
+    // the load factor doesn't exceed the max load factor)
     // we say that a hashEntry1.equals(hashEntry2); if they share the same key
     int mappedIndex = (int) (Util.hash(key, Util.pDefault, Util.mDefault) % this.table.size());
     int retrieveIndex = mappedIndex;

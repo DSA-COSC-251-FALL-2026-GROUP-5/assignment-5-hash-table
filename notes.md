@@ -359,4 +359,10 @@ $$
 
 And so, what we can then do is say, well, a rough upper bound would be, after you have traversed $2m$ hops, you should traverse all of $\{0, 1, \dots, m -1\}$. Maybe we can reduce that down all the way to $m$?
 
+Ok so for double hashing, our probe function is:
 
+$$
+f(k, i) = h_1(k) + h_2(k) i
+$$
+
+Now we want $\gcd(h_2(k), m) = 1$, and we choose $m$ to be prime, so to guarantee this fact, does $h_2(k)$ have to be prime also?
