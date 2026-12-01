@@ -1,4 +1,6 @@
-public class UnorderedArray<T extends Comparable<T>> extends GenericArray<T> {
+public class UnorderedArray<T extends Comparable<T>>
+    extends GenericArray<T>
+    implements Comparable<UnorderedArray<T>> {
   UnorderedArray(int size) {
     super(size);
   }
@@ -30,7 +32,7 @@ public class UnorderedArray<T extends Comparable<T>> extends GenericArray<T> {
     // O(n) time complexity
     // WARNING: find will also not work because of the addition of insertAt
     for (int i = 0; i < occupiedAmount; i++) {
-      if (((T[]) arr)[i].compareTo(x) == 0) {
+      if (((T) arr[i]).compareTo(x) == 0) {
         // we find the first occurance
         return i;
       }
@@ -38,5 +40,11 @@ public class UnorderedArray<T extends Comparable<T>> extends GenericArray<T> {
     // if we've searched through the whole occupied space and haven't returned, then
     // we haven't found it.
     return -1;
+  }
+
+  @Override
+  public int compareTo(UnorderedArray<T> other) {
+    // we'll just make this a placeholder to make things work
+    return 0;
   }
 }

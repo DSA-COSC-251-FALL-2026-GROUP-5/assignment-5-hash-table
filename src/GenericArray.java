@@ -46,6 +46,10 @@ abstract class GenericArray<T extends Comparable<T>> {
     return true;
   }
 
+  void deleteAtIndex(int index){
+    leftShift(index);
+  }
+
   @SuppressWarnings("unchecked")
   T get(int index) {
     if (index < 0 || index >= capacity) {

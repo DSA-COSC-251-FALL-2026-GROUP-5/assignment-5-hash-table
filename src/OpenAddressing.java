@@ -1,9 +1,9 @@
 abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
   // if the amount of deleted items are 20% of the capacity, then remove it by
   // rehashing
-  private static final double MAX_TOMBSTONE_FACTOR = 0.3;
+  private static final double MAX_TOMBSTONE_FACTOR = 0.2;
   private int deletedAmount = 0;
-  private static final int defaultSize = 5;
+  private static final int defaultSize = 13;
   // probing limit is the max that the probeNumber should go to
   // we just set it to the capacity of the hash table because of pigeonhole
   // principle stuff
@@ -129,6 +129,7 @@ abstract class OpenAddressing<T extends Comparable<T>> implements HashTable<T> {
   }
 
   public T search(String key) {
+    // since searching uses find entry, it should take O(1) time also (for reasonable load factor)
     HashEntry<T> foundEntry = findEntry(key);
     if (foundEntry == null || foundEntry.deleted) {
       return null;

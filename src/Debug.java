@@ -73,11 +73,31 @@ class Debug {
     System.out.println(doubleHashing.search("world"));
     System.out.println(doubleHashing.search("lol"));
     System.out.println(doubleHashing.search("foo"));
+    doubleHashing.delete("hello");
+    doubleHashing.delete("lol");
+    doubleHashing.printInfo();
+  }
+
+  public static void scenario5(){
+    SeperateChaining<Integer> seperateChaining = new SeperateChaining<>();
+    seperateChaining.insert("hello", 0);
+    seperateChaining.insert("world", 1);
+    seperateChaining.insert("lol", 2);
+    seperateChaining.insert("foo", 3);
+    System.out.println(seperateChaining);
+    System.out.println(seperateChaining.search("hello"));
+    System.out.println(seperateChaining.search("world"));
+    System.out.println(seperateChaining.search("lol"));
+    System.out.println(seperateChaining.search("foo"));
+    seperateChaining.delete("hello");
+    seperateChaining.delete("lol");
+    System.out.println(seperateChaining);
   }
 
   public static void main(String[] args) {
     // scenario1();
     // scenario2();
-    scenario3();
+    //scenario4();
+    scenario5();
   }
 }

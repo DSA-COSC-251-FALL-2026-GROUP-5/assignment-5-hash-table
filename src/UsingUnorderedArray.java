@@ -50,7 +50,7 @@ class UsingUnorderedArray {
      * unorderedArray.printInfo();
      */
 
-    UnorderedArray<String> unorderedArray = new UnorderedArray<String>(10);
+    UnorderedArray<String> unorderedArray = new UnorderedArray<String>(2);
     /*
      * unorderedArray.insert(1);
      * unorderedArray.insert(2);
@@ -80,5 +80,7 @@ class UsingUnorderedArray {
     unorderedArray.insert("foo");
     unorderedArray.printInfo();
     System.out.printf("finding foo: %d\n", unorderedArray.find("foo"));
+    unorderedArray.delete("bar");
+    unorderedArray.printInfo();
   }
 }
